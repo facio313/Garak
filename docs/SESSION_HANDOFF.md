@@ -1,3 +1,19 @@
+## 2026-12-04 · 악기 연습 도구 작업 재개 지점
+
+12월 3일에 시작한 7시간 개발 작업은 기준 브랜치를 확인한 뒤 일시 정지됐다. 당시 Garak `dev`는 `6faa28e`였고 원격 `main`의 `609838f`를 이미 포함했다. 12월 4일 최종 커밋을 준비할 때 `dev`의 작업 트리는 깨끗했다. 이번 세션에서 새 기능을 구현하거나 앱·오디오를 실행해 검증한 결과는 없다.
+
+**기존 기능을 찾을 위치**
+
+- Garak의 홈은 [악보 편집기](../app/page.tsx)다. [편집기](../components/NotationStudio.tsx)는 비압축 `.musicxml`·`.xml` 가져오기, 재생 위치 따라가기, 메트로놈을 제공한다. [예비박 계산](../lib/music/metronome.ts)은 한 마디와 두 마디를 지원한다. [로컬 저장](../lib/music/storage.ts)은 하나의 악보와 백업을 보관한다.
+- 별도 저장소 `FeelMyRythm`의 `apps/web/src/pages/MetronomePage.tsx`, `TunerPage.tsx`, `ScoresPage.tsx`에 관련 화면이 있다. 그 저장소의 README는 합주 시계 동기화, 악보·마디 매핑, 필기, 반주를 설명한다. 사용자가 보존하려는 모바일 홈이 어느 화면인지는 실행해서 대조해야 한다.
+
+**재개 순서와 확인 기준**
+
+1. 두 프로젝트의 기존 화면부터 대조한다. 모바일 메트로놈 홈의 저장소·커밋·화면 크기와 화면 캡처를 기록한다. 홈을 바꿀 필요가 생기면 기존 화면을 다시 선택할 수 있는 경로를 마련한다.
+2. 튜너는 음높이 검출과 시각 피드백을 다룬 원 논문을 확인한다. 안정된 음, 흔들리는 음, 무음에서 안내를 비교한다. 메트로놈은 탭 템포와 마디별 박자 전환을 한 곡에서 확인한다.
+3. 비압축 MusicXML, 압축 MXL(요청에서 언급한 `.musicmxl` 파일의 실제 형식 포함), PDF를 각각 준비한다. 예비박부터 재생 커서와 페이지 넘김이 같은 마디를 가리키는지, 자신의 파트를 제외한 반주를 들을 수 있는지 확인한다. PDF는 마디 위치 지정과 음표 자동 인식의 성공 여부를 따로 검증한다.
+4. 두 기기에서 같은 악보의 주석을 교환하고, 합주 시작과 재접속 시 클릭 시각 차이를 측정한다. 라이브러리에서는 곡 하나를 두 버전으로 저장하고 다시 열어 주석·연습 설정이 각각 복원되는지, 그룹·탭·악기·파트별로 찾을 수 있는지 확인한다.
+
 ## 2026-11-12 main/dev policy migration
 
 - User-authorized scope: preserve the latest production main and migrate implementation/local execution to dev; do not publish or deploy this policy change to main.
